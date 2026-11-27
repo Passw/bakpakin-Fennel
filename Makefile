@@ -18,10 +18,6 @@ SRC=$(LIB_SRC) src/launcher.fnl src/fennel/binary.fnl
 
 PRECOMPILED=bootstrap/view.lua bootstrap/macros.lua bootstrap/match.lua
 
-MAN_PANDOC = pandoc -f gfm -t man -s --lua-filter=build/manfilter.lua \
-	     --metadata author="Fennel Maintainers" \
-	     --variable footer="fennel $(shell ./fennel -e '(. (require :fennel) :version)')"
-
 build: fennel fennel.lua
 
 test: fennel.lua fennel test/faith.lua
@@ -147,15 +143,12 @@ build/manfilter.lua: build/manfilter.fnl fennel.lua fennel
 
 man: $(MAN_DOCS)
 
-man/man3/fennel-%.3: %.md build/manfilter.lua
-	$(MAN_PANDOC) $< -o $@
-	sed -i.tmp 's/\\f\[C\]/\\f[CR]/g' $@ # work around pandoc 2.x bug
-man/man5/fennel-%.5: %.md build/manfilter.lua
-	$(MAN_PANDOC) $< -o $@
-	sed -i.tmp 's/\\f\[C\]/\\f[CR]/g' $@ # work around pandoc 2.x bug
-man/man7/fennel-%.7: %.md build/manfilter.lua
-	$(MAN_PANDOC) $< -o $@
-	sed -i.tmp 's/\\f\[C\]/\\f[CR]/g' $@ # work around pandoc 2.x bug
+# manheader date
+LOWDOWN=lowdown -m "volume=Fennel Manual" -s -t man
+
+man/man3/fennel-%.3: %.md ; $(LOWDOWN) -m "section=3" -m "title=Fennel API" $< -o $@
+man/man5/fennel-%.5: %.md ; $(LOWDOWN) -m "section=5" -m "title=Fennel Reference" $< -o $@
+man/man7/fennel-%.7: %.md ; $(LOWDOWN) -m "section=7" -m "title=Fennel Tutorial" $< -o $@
 
 ## Release-related tasks:
 

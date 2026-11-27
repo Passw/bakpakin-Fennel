@@ -10,9 +10,6 @@
 /bootstrap/match.lua
 /test/faith.lua
 
-# items related to manpage generation
-/build/manfilter.lua
-
 /lua-5.*
 /LuaJIT-*
 
