@@ -69,7 +69,7 @@ value. The other common iterator is `pairs` which steps thru every key
 and value in a table in undefined order. Both these iterators give
 the key first followed by the value:
 
-```
+```fennel
 (local names ["Mensah" "Ratthi" "Volescu"])
 
 (each [n name (ipairs names)]

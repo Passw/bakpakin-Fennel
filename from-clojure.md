@@ -87,20 +87,20 @@ is used for constructing and destructuring.
 
 ```clojure
 ;; clojure
-(defn my-function [{:keys [msg abc def]}]
+(defn my-function [{:keys [msg abc xyz]}]
   (println msg)
-  (+ abc def))
+  (+ abc xyz))
 
-(my-function {:msg "hacasb" :abc 99 :def 523})
+(my-function {:msg "hacasb" :abc 99 :xyz 523})
 ```
 
 ```fennel
 ;; fennel
-(fn my-function [{: msg : abc : def}]
+(fn my-function [{: msg : abc : xyz}]
   (print msg)
-  (+ abc def))
+  (+ abc xyz))
 
-(my-function {:msg "hacasb" :abc 99 :def 523})
+(my-function {:msg "hacasb" :abc 99 :xyz 523})
 ```
 
 Like Clojure, normal locals cannot be given new values. However,

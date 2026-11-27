@@ -1465,7 +1465,7 @@ Sometimes it's helpful for debugging purposes to drop a repl right
 into the middle of your code to see what's really going on. You can
 use the `assert-repl` macro to do this:
 
-```fnl
+```fennel
 (let [input (get-input)
       value []]
   (fn helper [x]
