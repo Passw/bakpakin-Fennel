@@ -33,13 +33,7 @@ there are no functions whatsoever provided by the language; it only
 provides macros and special forms. Since the Lua standard library is
 quite minimal, it's common to pull in 3rd-party things like [Lume][1],
 [LuaFun][2], or [Penlight][3] for things you might expect to be
-built-in to the language, like `merge` or `keys`. There's also a
-[Cljlib][4] library, that implements a lot of functions from
-`clojure.core` namespace and has a set of macros to make writing code
-more familiar to Clojure programmers, like adding syntax for defining
-multi-arity functions, multimethods, or protocols, also providing deep
-comparison semantics, immutability, transients, sequence abstraction,
-transducers, and additional data structures, like sets and lazy lists.
+built-in to the language, like `merge` or `keys`.
 
 In Clojure, it's typical to bring in libraries using a tool like
 [Leiningen][5] or [deps and Clojure CLI][6]. In Fennel, you can use
@@ -349,13 +343,6 @@ All these forms accept iterators. Though the table-based `pairs` and
 Tables cannot be lazy (again other than thru metatable cleverness) so
 to some degree iterators take on the role of laziness.
 
-If you want the sequence abstraction from Clojure, the [Cljlib][4]
-library provides Clojure's `map`, `filter`, and other functions that
-work using a similar `seq` abstraction implemented in terms of lazy
-sequences. In practice, using Cljlib allows porting most Clojure data
-transformations almost directly to Fennel, though their performance
-characteristics will vary a lot.
-
 ## Pattern Matching
 
 Tragically Clojure does not have pattern matching as part of the
@@ -495,7 +482,6 @@ forms.
 [1]: https://github.com/rxi/lume
 [2]: https://luafun.github.io/
 [3]: https://github.com/lunarmodules/Penlight
-[4]: https://gitlab.com/andreyorst/fennel-cljlib
 [5]: https://leiningen.org
 [6]: https://clojure.org/reference/deps_and_cli
 [8]: https://gitlab.com/andreyorst/deps.fnl
