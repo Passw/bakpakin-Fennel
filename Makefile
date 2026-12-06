@@ -96,17 +96,17 @@ $(LUA_INCLUDE_DIR): ; git submodule update --init
 $(LUAJIT_INCLUDE_DIR): ; git submodule update --init
 
 # Native binary for whatever platform you're currently on
-fennel-bin: src/launcher.fnl $(BIN_LUA_DIR)/src/lua $(NATIVE_LUA_LIB) fennel
-	$(COMPILE_ARGS) $(BIN_LUA_DIR)/src/lua fennel \
+fennel-bin: src/launcher.fnl $(NATIVE_LUA_LIB) fennel
+	$(COMPILE_ARGS) $(LUA) fennel \
 		--no-compiler-sandbox --compile-binary \
 		$< $@ $(NATIVE_LUA_LIB) $(LUA_INCLUDE_DIR)
 
 fennel-bin-luajit: src/launcher.fnl $(NATIVE_LUAJIT_LIB) fennel
-	$(LUAJIT_COMPILE_ARGS) $(BIN_LUAJIT_DIR)/src/luajit fennel \
+	$(LUAJIT_COMPILE_ARGS) $(LUA) fennel \
 		--no-compiler-sandbox --compile-binary \
 		$< $@ $(NATIVE_LUAJIT_LIB) $(LUAJIT_INCLUDE_DIR)
 
-$(BIN_LUA_DIR)/src/lua: $(LUA_INCLUDE_DIR) ; make -C $(BIN_LUA_DIR)
+$(BIN_LUA_DIR)/src/lua: $(LUA_INCLUDE_DIR) ; $(MAKE) -C $(BIN_LUA_DIR)
 $(NATIVE_LUA_LIB): $(LUA_INCLUDE_DIR) ; $(MAKE) -C $(BIN_LUA_DIR)/src liblua.a
 $(NATIVE_LUAJIT_LIB): $(LUAJIT_INCLUDE_DIR)
 	$(MAKE) -C $(BIN_LUAJIT_DIR) BUILDMODE=static
