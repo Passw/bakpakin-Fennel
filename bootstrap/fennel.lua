@@ -2659,6 +2659,7 @@ local specials = (function()
 
     local function makeCompilerEnv(ast, scope, parent)
         local viewok, view = pcall(require, "bootstrap.view")
+        if(not viewok) then error("couldn't load bootstrap.view; try make clean") end
         local env = {
             -- State of compiler if needed
             _SCOPE = scope,
