@@ -227,15 +227,17 @@ int main(int argc, char *argv[]) {
                     lua-include-dir
                     native]
   (let [cc (or (os.getenv :CC) :cc)
+        dump-machine (or (shellout (.. cc " -dumpmachine")) "")
         ;; http://lua-users.org/lists/lua-l/2009-05/msg00147.html
-        (rdynamic bin-extension ldl?) (if (-?> (shellout (.. cc " -dumpmachine"))
-                                               (: :match :mingw))
-                                          (values "" :.exe false)
-                                          (values :-rdynamic "" true))
+        (rdynamic bin-extension ldl) (if (dump-machine:match :mingw)
+                                          (values "" :.exe "")
+                                          (dump-machine:match :linux)
+                                          (values :-rdynamic "" "-ldl")
+                                          (values :-rdynamic "" ""))
         compile-command [cc :-Os ; optimize for size
                          lua-c-path (table.concat native " ")
                          static-lua rdynamic
-                         :-lm (if ldl? :-ldl "")
+                         :-lm ldl
                          :-o (.. executable-name bin-extension)
                          :-I lua-include-dir (os.getenv :CC_OPTS)]]
     (when (os.getenv :FENNEL_DEBUG)
